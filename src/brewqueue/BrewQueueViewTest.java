@@ -8,7 +8,7 @@ import student.TestCase;
 
 /**
  * Tests the BrewQueueView class by feeding it console input and checking
- * what it prints.
+ * what prints.
  *
  * @author Sophia Fussman
  * @version 2026.11.08
