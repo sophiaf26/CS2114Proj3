@@ -1,0 +1,29 @@
+What Changed from the Spec, and Why?
+
+We made a few changes between our Deliverable 2 specification and the final version of the project. One of the bigger changes was adding automatic barista assignment in BrewQueueModel through startAvailableOrders(). This allows baristas to take the next waiting order automatically instead of requiring someone to manually select a "start next order" option. We also replaced manual drink-name and preparation-time inputs with a preset menu of 10 drinks. This made ordering simpler for users and helped prevent invalid inputs.
+On my end, I added a resetToWaiting() method to the Order class to support the Skip and Requeue feature we introduced in Deliverable 4. We also changed our overdue-order stretch goal. Instead of simply reminding users about orders that had been waiting for five minutes, we decided to flag orders that had been waiting for 10 or more minutes because they could affect the wait times of other orders.
+
+What does “separation of concerns” mean to you after this project?
+
+Back in Week 10, I mostly understood separation of concerns as splitting code into different classes so that one class wouldn't become too large or complicated. After working on Brew Queue, I have a better understanding of why that matters. Each class should have its own responsibility without needing to know all the details of what the other classes are doing.
+For example, my Order and Node<T> classes don't need to know whether the user is interacting with a console or a GUI. They just handle their own responsibilities, such as validating data and managing order states. This also made development easier because I could work on and test my classes without having to wait for the rest of the team to finish the queue or view.
+
+Where did keeping the model and view apart pay off?
+
+One of the biggest benefits was being able to work on different parts of the project independently. I was able to write and test Order, Node<T>, OrderTest, and NodeTest without depending on BrewQueueView. Later, when Rudra and Sophia made changes to the console menu to add the preset drink choices, my classes and tests didn't need to be changed.
+The same applied when Will added automatic barista assignment. The view didn't need to know how the queue worked or how order timestamps were managed. It only needed to display the Order[] snapshots provided to it by the model. Keeping these responsibilities separate made it easier for everyone to work on their parts without constantly interfering with one another's code.
+
+What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
+
+In Deliverable 3, we expected that adding the Skip and Requeue feature would be possible without making changes to the Order class. However, that wasn't the case. Our Order.markStarted() method throws an IllegalStateException if an order is already in progress. This became a problem when we tried to move an in-progress order back into the waiting queue, since starting it again would cause an exception.
+To fix this, I added resetToWaiting(), which clears the startedAt timestamp so the order can be started again. It also prevents completed orders from being moved back into the queue. Looking back, I think it would have been better to use an explicit OrderStatus enum with states like WAITING, IN_PROGRESS, and COMPLETED. That would have made the order's state easier to manage instead of relying on null checks against LocalDateTime timestamps.
+
+Where Did MVC Feel Like Overhead, and How Did We Handle It?
+
+MVC sometimes felt like extra work when we were making relatively small changes to the interface. The Requeue feature is a good example. Even though it was just one new menu option, we had to make changes across several classes.
+We also ran into a small coordination issues, such as when one of our view tests expected menu option 7, but the console menu hadn't been updated yet. We handled these situations by keeping our method signatures consistent and communicating with each other about method names and expected behavior before merging our changes.
+
+How did your approach to using GenAI shift across all three projects?
+
+Looking back on Project 1, Project 2, and Project 3, I noticed that the way I used GenAI changed quite a bit. At first, I relied on it more for brainstorming ideas, planning features, and figuring out how to structure the project. By Project 3, I was using it more as a tool to help check my work rather than relying on it to come up with solutions.
+For Brew Queue, I mainly used it to check whether our implementation matched the rubric, think through edge cases, and come up with possible JUnit test cases. I still made sure to review the suggestions and run the tests myself. Overall, I found GenAI helpful for catching things I might have overlooked and saving time, but I also learned that it's important to understand the code yourself rather than blindly following its suggestions.
