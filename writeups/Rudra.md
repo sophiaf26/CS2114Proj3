@@ -1,29 +1,44 @@
-## 1. What changed from the spec, and why?
+# BrewQueue
 
-One of our biggest changes was adding multiple baristas so that multiple orders could be worked on at the same time instead of only having one order in progress. 
-We also added a predefined drink menu with different preparation times to make the system more realistic.
+## 1. How to Compile and Run
 
-## 2. What does "separation of concerns" mean to you after this project?
+### Running the Program
+1. Open the BrewQueue project in Eclipse.
+2. Make sure all required libraries are included in the project.
+3. Locate the class containing the BrewQueueController.
+4. Right-click the class and select **Run As → Java Application**.
+5. Follow the console instructions to add orders, start orders, complete orders, and manage the baristas.
 
-I learned that separation of concerns means giving each class its own responsibility instead of having one class handle everything. 
-In BrewQueue, the model handles the order logic, the view handles user interaction, and the controller connects the two.
+## 2. Running the Tests
 
-## 3. Where did keeping the model and view apart pay off?
+1. Open the BrewQueue project in Eclipse.
+2. Navigate to the test classes.
+3. Right-click an individual test class.
+4. Select **Run As → JUnit Test**.
+5. Review the results in the JUnit window to see whether the tests passed.
 
-It helped when we started adding more features because we could change the order logic without having to completely change the view. 
-It also made testing easier because we could test the model without needing to interact with the console.
+## 3. GenAI Usage Since D4
 
-## 4. What did adding your D4 feature reveal about your design — and what would you draw differently if you started over?
+Since D4, we used GenAI to help us work through more complicated programming problems, especially when implementing the multiple baristas feature. We used it to understand how the new functionality would affect multiple classes, including the model, controller, and view. GenAI helped us develop an approach to assigning waiting orders to available baristas and managing multiple orders at once. However, we still had to review the suggestions, make adjustments to fit our existing code, and test the implementation to make sure everything worked correctly.
 
-Adding multiple baristas showed that our original design needed to account for multiple orders being in progress at once and keeping track of available baristas. 
-If I started over, I would plan for multiple baristas from the beginning instead of having to expand the original queue design later.
+## 5. Class and Test File Attribution
 
-## 5. Where did MVC feel like overhead, and how did you handle it?
+The following table lists each class and test file along with the group member responsible for contributing to it.
 
-MVC sometimes felt like extra work because adding one feature could require changes across multiple classes. 
-We handled this by keeping each class responsible for its own part of the program instead of putting all the logic in one place.
+## Class and Test File Attribution
 
-## 6. How did your approach to using GenAI shift across all three projects?
+| Class / Test File | Contributor(s) | Contribution |
+|---|---|---|
+| BrewQueueController.java | Rudra Dutta | Implemented controller logic and communication between the model and view. |
+| BrewQueueControllerTest.java | Rudra Dutta | Created tests for controller functionality and interactions with the model and view. |
+| BrewQueueModel.java | Will Fleming | Implemented the main order management logic, including waiting, in-progress, and completed orders. |
+| BrewQueueModelTest.java | Will Fleming | Tested model functionality, including order creation, queue management, and order completion. |
+| BrewQueueView.java | Sophia Fussman | Implemented the console interface, menus, and user interaction. |
+| BrewQueueViewTest.java | Sophia Fussman | Tested view functionality and console interactions. |
+| LinkedQueue.java | Rudra Dutta | Implemented the linked queue data structure used to manage waiting orders. |
+| LinkedQueueTest.java | Rudra Dutta | Created tests for queue operations, including adding, removing, and accessing elements. |
+| Node.java | Andersson Galvez | Implemented the generic node structure used by the linked queue. |
+| NodeTest.java | Andersson Galvez | Tested node functionality and its data and link operations. |
+| Order.java | Andersson Galvez | Implemented the Order class to store customer, drink, preparation, and order status information. |
+| OrderTest.java | Andersson Galvez | Tested order functionality, including order information and status changes. |
 
-At first, we mainly used GenAI to help find mistakes, clean up code, and explain things we didn't understand. 
-As the projects became more complicated, we started using it to help develop difficult logic, like the multiple baristas feature, while still reviewing and testing the code ourselves.
