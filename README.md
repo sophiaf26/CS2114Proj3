@@ -93,7 +93,7 @@ We are postponing or dropping the following features to prioritize a stable fina
 | **Rudra** | Maintain `LinkedQueue<T>` and `BrewQueueController`; verify drink selection, automatic assignment messages, and controller tests. |
 | **Andersson** | Maintain `Node<T>` and `Order`; review order state changes and help test order behavior. |
 | **Will** | Maintain `BrewQueueModel`; verify automatic barista assignment, order completion, and model tests. |
-| **Sophia** | Maintain `BrewQueueView`; verify the drink menu, input prompts, order displays, and invalid-input handling. |
+| **Sophia** | Maintain `BrewQueueView`; verify the drink menu, input prompts, order displays, and invalid-input handling |
 
 ## Attribution
 

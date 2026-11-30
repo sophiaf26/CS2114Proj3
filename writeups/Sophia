@@ -1,0 +1,15 @@
+What changed from our spec, and why
+
+Our spec had a manual flow: a barista picked "Start next order," the user typed a drink and a prep time, and the view caught bad input. We built three things differently. First, the model now starts orders itself whenever a barista is free, because with several baristas a manual start step added nothing, so the Start option left the menu. Second, drinks come from a ten-item menu with preset times, which removed a whole category of bad input. Third, validation moved: the spec said the view catches exceptions, but the controller catches them and the view only re-prompts for blank or non-numeric text. As the owner of BrewQueueView, I saw this one directly, because it kept my view free of rules about what a valid order is. Our D3 prediction was also wrong in one place: we said Order would not change, and it gained resetToWaiting().
+
+Separation of concerns: Week 10 vs. now
+
+In Week 10 I thought of separation of concerns as splitting code into classes so each file stays short. Now I think of it as each class having one reason to change and being testable without the others. The model runs and is tested with no console. The view cannot call the model and only displays what the controller hands it. The controller is the only class that knows both. The clearest proof came when auto-start changed the model: my display methods did not change, and the view only needed a new prompt for the drink menu.
+
+Where MVC helped and where it got in the way
+
+It helped in three ways. Model tests need no input or output. The controller test uses a fake view, so we can check what the controller asks the view to show without a console. And a change to model behavior stayed out of the display code.
+
+It got in the way in three ways. Adding one menu action touches three classes: a model method, a controller handler, and a view display plus a menu line. The menu numbers in the view and the controller have to match by hand, and nothing checks that. And separation did not stop the ripple into tests. When the model changed to auto-start, 19 tests written for the old behavior broke, and we only found out when we ran everything together.
+
+The lesson I am taking away is that MVC keeps changes from spreading through the code, but we still have to update the tests when we change behavior. I would also now ask GenAI to check our predictions, then run the tests myself rather than trusting its output.
